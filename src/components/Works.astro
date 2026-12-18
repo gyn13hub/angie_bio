@@ -4,41 +4,46 @@ import svgUnderline from '../assets/underline.svg'
 
 const portfolio = [
   { 
-    name: 'Nextcloud',
-    desc: 'Self-host cloud của thằng chả',
-    cover: 'https://cdn.simpleicons.org/nextcloud/0082C9',
+    name: 'nguyen13basic',
+    desc: 'basic',
+    cover: '/versions/basic.jpg',
   },
   { 
-    name: 'Vaultwarden',
-    desc: 'Két sắt đựng đủ thứ quan trọng',
-    cover: 'https://cdn.simpleicons.org/bitwarden/175DDC',
+    name: 'nguyen13cagt',
+    desc: 'cagt',
+    cover: '/versions/cagt.jpg',
   },
   { 
-    name: 'Private AdguardHome',
-    desc: 'Giúp thằng chả chặn QC cố đạ, đào lửa khi kết nối wifi',
-    cover: 'https://cdn.simpleicons.org/adguard/68BC71',
+    name: 'nguyen13perform',
+    desc: 'perform',
+    cover: '/versions/perform.jpg',
+  },
+  { 
+    name: 'nguyen13pro',
+    desc: 'pro',
+    cover: '/versions/pro.jpg',
   },
 ]
 ---
 
 <section class="py-25 space-y-10 px-5" id="work">
-  <div class="max-w-md mx-auto relative">
-    <h1 class="text-4xl font-medium text-center">My Homelab Services</h1>
+  <div class="max-w-xl mx-auto relative">
+    <h1 class="text-4xl font-medium text-center">About nguyen13's Version</h1>
     <img src={svgUnderline.src} alt="underline" width="140" 
-         class="absolute left-1/2 -translate-x-1/2 -bottom-1 dark:invert" />
+         class="absolute left-1/2 -translate-x-1/2 -bottom-2 dark:invert" />
   </div>
 
-  <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6"> 
+  <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"> 
     {portfolio.map(item => ( 
-      <div class="flex flex-col bg-[var(--surface)] text-[var(--text)] p-5 relative transition-colors duration-200">
+      <div class="flex flex-col bg-[var(--surface)] text-[var(--text)] p-4 relative transition-colors duration-200">
         
-        <div class="w-full h-[180px] border-2 border-[var(--border-color)] flex items-center justify-center bg-[var(--surface-muted)] transition-colors duration-200">
+        <div class="w-full aspect-square border-2 border-[var(--border-color)] overflow-hidden bg-white flex items-center justify-center">
           <img src={item.cover} alt={item.name}
-               class="max-h-[80px] object-contain" />
+               class="w-full h-full object-contain" />
         </div>
 
         <div class="space-y-1 pt-4">
-          <h2 class="text-xl font-medium">{item.name}</h2>
+          <h2 class="text-lg font-medium">{item.name}</h2>
           <p class="text-[var(--text-muted)]">{item.desc}</p>
         </div>
 
