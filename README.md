@@ -1,68 +1,38 @@
-# Angie
+# gyn13 — Minimal Portfolio
 
-ANGIE is a sleek Astro portfolio template built for creatives and developers. Featuring responsive layouts, customizable sections, and a bold brutalist design, it’s made to help you stand out and showcase your work with style.
+Trang portfolio cá nhân tối giản của **Hữu Nguyên (`gyn13`)**, xây dựng bằng [Astro](https://astro.build/), [Tailwind CSS v4](https://tailwindcss.com/) và triển khai trên Cloudflare.
 
-![basics](./src/assets/demo/thumbnail.png)
-
-### Dependencies used in this project:
-
-- [TailwindCSS](https://tailwindcss.com/)
-- [GSAP](https://gsap.com/)
-- [Remix Icon](https://remixicon.com/)
-
-### Credits:
-
-- [Pexels images](https://www.pexels.com/)
-- [Design inspo](<https://www.figma.com/design/YHGwlMXQLVCE3mTF4JVA5I/2024-Portfolios-(Community)?node-id=1-914&t=6JAt4v8pqxzppZ0b-0>)
-
-Inside of your Astro project, you'll see the following folders and files:
+## Cấu trúc chính
 
 ```text
-
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Bars.astro
-        └── Button.astro
-        └── CallToAction.astro
-        └── Footer.astro
-        └── Header.astro
-        └── Hero.astro
-        └── MarddownPost.astro
-        └── Reviews.astro
-        └── Service.astro
-        └── Tools.astro
-        └── Work.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-        └── posts/
-        └── blog.astro
-        └── index.astro
+src/
+├── assets/vietnam.svg        # Icon cờ Việt Nam
+├── components/
+│   ├── Header.astro          # Thanh điều hướng tối giản
+│   ├── Hero.astro            # Giới thiệu & liên kết MXH
+│   ├── Journey.astro         # Hành trình & thông tin ngắn
+│   ├── Homelab.astro         # Các dịch vụ homelab self-hosted
+│   └── Footer.astro          # Footer & easter egg self-destruct
+├── data/
+│   └── profile.ts            # Toàn bộ nội dung cấu hình tập trung tại đây
+├── layouts/
+│   └── Layout.astro          # Metadata, SEO & Cloudflare Web Analytics
+├── pages/
+│   ├── index.astro           # Trang chính
+│   └── self-destruct.astro   # Trang easter egg
 └── styles/
-└── package.json
+    └── global.css            # Design tokens & style tối giản
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Chỉnh sửa nội dung
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Chỉ cần chỉnh file `src/data/profile.ts` để cập nhật tên, tiểu sử, liên kết mạng xã hội, hành trình hoặc danh sách dịch vụ homelab.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Lệnh phát triển
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command         | Action                                      |
-| :-------------- | :------------------------------------------ |
-| `npm install`   | Installs dependencies                       |
-| `npm run dev`   | Starts local dev server at `localhost:4321` |
-| `npm run build` | Build your production site to `./dist/`     |
-
-## 👀 Curious to Explore More?
-
-Check out [LAB-CH3](https://github.com/LaB-CH3) for a growing collection of current and future templates.
-
-If you’ve found this helpful, consider fueling my creativity!  
-[![Buy me a coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://ko-fi.com/indieteamofone)
+| Lệnh | Mô tả |
+| :--- | :--- |
+| `npm install` | Cài đặt dependencies |
+| `npm run dev` | Chạy local dev server (`localhost:4321`) |
+| `npm run build` | Build production vào `./dist/` |
+| `npm run deploy` | Build và deploy lên Cloudflare qua Wrangler |

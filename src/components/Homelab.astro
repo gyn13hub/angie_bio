@@ -1,0 +1,51 @@
+---
+import { homelabServices } from "../data/profile";
+---
+
+<section
+  id="homelab"
+  class="reveal reveal-delay-3 mx-auto max-w-2xl px-6 py-12 section-divider"
+>
+  <div class="mb-7 space-y-1.5">
+    <h2
+      class="font-mono-label text-xs font-medium tracking-[0.14em] text-[var(--ink-faint)] uppercase"
+    >
+      02 / Homelab
+    </h2>
+    <p class="text-sm text-[var(--ink-muted)]">
+      Các dịch vụ tự triển khai và vận hành hằng ngày cho nhu cầu cá nhân.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+    {
+      homelabServices.map((service) => (
+        <article class="card-surface flex items-start gap-3.5 rounded-xl p-4">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-2">
+            <img
+              src={service.icon}
+              alt={service.name}
+              width="24"
+              height="24"
+              loading="lazy"
+              class="h-6 w-6 object-contain"
+            />
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display truncate text-[15px] font-semibold text-[var(--ink)]">
+                {service.name}
+              </h3>
+              <span class="font-mono-label shrink-0 rounded-md bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--ink-faint)] uppercase">
+                {service.category}
+              </span>
+            </div>
+            <p class="mt-1 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-[13px]">
+              {service.desc}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
