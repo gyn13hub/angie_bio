@@ -1,8 +1,8 @@
 const author = {
-  name: `THẰNG CHỦ WEB`,
-  nickname: "gyn13",
+  name: `Ugly Portfolio Owner`,
+  nickname: "!NGUYEN13",
   facebook: "https://www.facebook.com/nguyen13real",
-  discord: "https://discord.com/invite/5vVV9qHtJ8",
+  discord: "https://discord.gg/sz5WAGaDvp",
   linkedin: "https://www.linkedin.com/in/huu-nguyen-5028713b0",
   line: "https://line.me/ti/p/bm_NantMaT",
 };
