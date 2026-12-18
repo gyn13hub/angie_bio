@@ -1,7 +1,7 @@
 {
-  "name": "angie-bio",
+  "name": "yuri",
   "type": "module",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -14,6 +14,7 @@
     "@astrojs/cloudflare": "12",
     "@tailwindcss/vite": "^4.1.1",
     "astro": "^5.5.3",
+    "gsap": "^3.12.7",
     "tailwindcss": "^4.1.1"
   },
   "devDependencies": {

@@ -1,47 +1,96 @@
 ---
-import logoFlag from "../assets/vietnam.svg";
-import { profile } from "../data/profile";
+import logoStar from '../assets/vietnam.svg'
+import svgPinkStar from '../assets/pink-star.svg'
+import { author, buy } from '../sample'
 
-const navItems = [
-  { label: "Hành trình", href: "#journey" },
-  { label: "Homelab", href: "#homelab" },
-  { label: "Liên hệ", href: "#contact" },
-];
+const links = [
+  { icon: 'ri-facebook-fill', path: author.facebook },
+  { icon: 'ri-discord-fill', path: author.discord },
+  { icon: 'ri-linkedin-box-fill', path: author.linkedin },
+  { icon: 'ri-line-fill', path: author.line },
+]
+
+const { pathname } = Astro.url
 ---
 
-<header class="mx-auto max-w-2xl px-6 pt-8 pb-4">
-  <nav
-    aria-label="Điều hướng chính"
-    class="flex items-center justify-between gap-4"
-  >
-    <a
-      href="/"
-      id="nav-brand"
-      class="font-display inline-flex items-center gap-2.5 text-base font-bold text-[var(--ink)] transition-opacity hover:opacity-75"
-    >
-      <img
-        src={logoFlag.src}
-        alt="Vietnam"
-        width="24"
-        height="16"
-        class="h-4 w-6 shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_rgba(22,22,20,0.1)]"
-      />
-      <span>{profile.nickname}</span>
-    </a>
+<header class="relative border-b-3 p-7 overflow-hidden">
+    <img src={svgPinkStar.src} alt="svg" width="80" class="absolute -right-9 -top-4" />
+    <img src={svgPinkStar.src} alt="svg" width="80" class="absolute -left-8 -bottom-5 hidden md:block" />
 
-    <ul class="flex items-center gap-5 text-sm text-[var(--ink-muted)] sm:gap-6">
-      {
-        navItems.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class="transition-colors hover:text-[var(--ink)]"
-            >
-              {item.label}
+
+    <div class="flex border-3 border-black bg-white max-w-[310px] md:max-w-xl m-auto relative z-10">
+        <!-- top boxes -->
+        <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
+        <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+
+        <!-- bottom boxes -->
+        <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
+        <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+    
+        <nav class="flex w-full items-center p-2 md:p-0">
+            <div class="flex-1 font-bold">
+                <a href="/" class="flex items-center gap-2 pl-3">
+                    <img src={logoStar.src} alt="logo" width="26" /> {author.nickname}
+                </a>
+            </div>
+            <a href="#" class="flex md:hidden" id="menu-open">
+                <i class="ri-menu-2-line text-2xl"></i>
             </a>
-          </li>
-        ))
-      }
+<ul class="hidden md:flex">
+  {links.map(item => ( 
+    <li class="border-l-2 border-black p-3 py-4">
+      <a href={item.path} target="_blank"
+         class="flex items-center justify-center text-2xl transition-all duration-200 hover:translate-y-[2px]">
+        <i class={item.icon}></i>
+      </a>
+    </li>
+  ))}
+</ul>
+        </nav>
+    </div>
+  </header>
+
+  <div class="block md:hidden fixed left-0 top-0 h-full w-full bg-white z-20 p-3 transition-all duration-300 -translate-x-[100%]" id="menu-content">
+    <div class="flex p-6">
+        <h3 class="flex-1 font-bold uppercase">Menu</h3>
+        <a href="#" id="menu-close">               
+           <i class="ri-close-line text-3xl"></i>
+        </a>
+    </div>
+    <ul class="flex flex-col justify-center items-center gap-4 md:hidden">
+        {links.map(item => ( 
+            <li class="py-3">
+                <a href={item.path} target="_blank" class="p-3 whitespace-nowrap text-2xl font-bold">
+                    <i class={`${item.icon} text-3xl`}></i> {pathname == item.path ? '//' : ''}
+                </a>
+            </li>
+        ))}
     </ul>
-  </nav>
-</header>
+  </div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const menuContent = document.querySelector('#menu-content') 
+    const menuOpen = document.querySelector('#menu-open') 
+    const menuClose = document.querySelector('#menu-close') 
+
+
+    menuOpen?.addEventListener('click', (e) => {
+        e.preventDefault()
+        menuContent?.classList.remove('-translate-x-[100%]')
+    })
+
+    menuClose?.addEventListener('click', (e) => {
+        e.preventDefault()
+        menuContent?.classList.add('-translate-x-[100%]')
+    })
+
+
+    menuContent?.querySelectorAll('li a').forEach(item => {
+        item.addEventListener('click', (e) => {
+            menuContent?.classList.add('-translate-x-[100%]')
+        })
+    })
+})
+</script>
