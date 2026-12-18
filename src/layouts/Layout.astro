@@ -3,33 +3,21 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/myself.jpg" />
+		<link rel="icon" type="image/jpeg" href="/myself.jpg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Nguyên's Portfolio</title>
+		<script is:inline>
+			(() => {
+				const saved = localStorage.getItem('theme');
+				const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+				if (saved === 'dark' || (!saved && prefersDark)) {
+					document.documentElement.classList.add('dark');
+				}
+			})();
+		</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0f4c81aeaadb4405ba75a1e3568b91ba"}'></script><!-- End Cloudflare Web Analytics -->
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
-
-<style>
-
-:root{
-	--main-bg: #FEFFF0;
-	--blue: #BAE6FF;
-	--yellow: #FFDC58;
-}
-
-html,
-body {
-	margin: 0;
-	width: 100%;
-	height: 100%;
-	background-color: var(--main-bg);
-	font-family: "Space Grotesk", sans-serif;
-	scroll-behavior: smooth;
-}
-
-
-</style>

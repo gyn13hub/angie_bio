@@ -25,21 +25,21 @@ const portfolio = [
   <div class="max-w-md mx-auto relative">
     <h1 class="text-4xl font-medium text-center">My Homelab Services</h1>
     <img src={svgUnderline.src} alt="underline" width="140" 
-         class="absolute left-1/2 -translate-x-1/2 -bottom-1" />
+         class="absolute left-1/2 -translate-x-1/2 -bottom-1 dark:invert" />
   </div>
 
   <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6"> 
     {portfolio.map(item => ( 
-      <div class="flex flex-col bg-white p-5 relative">
+      <div class="flex flex-col bg-[var(--surface)] text-[var(--text)] p-5 relative transition-colors duration-200">
         
-        <div class="w-full h-[180px] border-2 flex items-center justify-center bg-slate-100">
+        <div class="w-full h-[180px] border-2 border-[var(--border-color)] flex items-center justify-center bg-[var(--surface-muted)] transition-colors duration-200">
           <img src={item.cover} alt={item.name}
                class="max-h-[80px] object-contain" />
         </div>
 
         <div class="space-y-1 pt-4">
           <h2 class="text-xl font-medium">{item.name}</h2>
-          <p>{item.desc}</p>
+          <p class="text-[var(--text-muted)]">{item.desc}</p>
         </div>
 
         <Bars />

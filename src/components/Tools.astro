@@ -23,15 +23,12 @@ document.addEventListener('DOMContentLoaded', function () {
   
 
 
-<section class="bg-black py-6 relative z-5">
+<section class="bg-black dark:bg-[#1C1C18] dark:border-y-2 dark:border-[var(--border-muted)] py-6 relative z-5 transition-colors duration-200">
     <div class="overflow-hidden">
         <div class="flex items-center gap-10 md:gap-30" id="cloned">
             {mytools.map(item => (
-              <div class="text-white flex-1 text-2xl whitespace-nowrap"> {item} </div>
+              <div class="text-white dark:text-[var(--text)] flex-1 text-2xl whitespace-nowrap"> {item} </div>
             ))}
         </div>
     </div>
 </section>
-
-
-

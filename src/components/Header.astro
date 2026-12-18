@@ -13,19 +13,19 @@ const links = [
 const { pathname } = Astro.url
 ---
 
-<header class="relative border-b-3 p-7 overflow-hidden">
-    <img src={svgPinkStar.src} alt="svg" width="80" class="absolute -right-9 -top-4" />
-    <img src={svgPinkStar.src} alt="svg" width="80" class="absolute -left-8 -bottom-5 hidden md:block" />
+<header class="relative border-b-3 border-[var(--border-muted)] p-7 overflow-hidden transition-colors duration-200">
+    <img src={svgPinkStar.src} alt="svg" width="80" class="absolute -right-9 -top-4 dark:brightness-90" />
+    <img src={svgPinkStar.src} alt="svg" width="80" class="absolute -left-8 -bottom-5 hidden md:block dark:brightness-90" />
 
 
-    <div class="flex border-3 border-black bg-white max-w-[310px] md:max-w-xl m-auto relative z-10">
+    <div class="flex border-3 border-[var(--border-color)] bg-[var(--surface)] text-[var(--text)] max-w-[310px] md:max-w-xl m-auto relative z-10 transition-colors duration-200">
         <!-- top boxes -->
-        <div class="size-2 bg-white border-2 border-black absolute -top-2 -right-2"></div>
-        <div class="size-2 bg-white border-2 border-black absolute -top-2 -left-2"></div>
+        <div class="size-2 bg-[var(--surface)] border-2 border-[var(--border-color)] absolute -top-2 -right-2"></div>
+        <div class="size-2 bg-[var(--surface)] border-2 border-[var(--border-color)] absolute -top-2 -left-2"></div>
 
         <!-- bottom boxes -->
-        <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -left-2"></div>
-        <div class="size-2 bg-white border-2 border-black absolute -bottom-2 -right-2"></div>
+        <div class="size-2 bg-[var(--surface)] border-2 border-[var(--border-color)] absolute -bottom-2 -left-2"></div>
+        <div class="size-2 bg-[var(--surface)] border-2 border-[var(--border-color)] absolute -bottom-2 -right-2"></div>
     
         <nav class="flex w-full items-center p-2 md:p-0">
             <div class="flex-1 font-bold">
@@ -33,34 +33,58 @@ const { pathname } = Astro.url
                     <img src={logoStar.src} alt="logo" width="26" /> {author.nickname}
                 </a>
             </div>
-            <a href="#" class="flex md:hidden" id="menu-open">
-                <i class="ri-menu-2-line text-2xl"></i>
-            </a>
-<ul class="hidden md:flex">
-  {links.map(item => ( 
-    <li class="border-l-2 border-black p-3 py-4">
-      <a href={item.path} target="_blank"
-         class="flex items-center justify-center text-2xl transition-all duration-200 hover:translate-y-[2px]">
-        <i class={item.icon}></i>
-      </a>
-    </li>
-  ))}
-</ul>
+            <div class="flex items-center gap-3 md:hidden pr-1">
+                <button
+                    type="button"
+                    aria-label="Chuyển chế độ Sáng / Tối"
+                    title="Chuyển chế độ Sáng / Tối"
+                    data-theme-toggle
+                    class="flex items-center justify-center text-2xl cursor-pointer transition-transform duration-200 hover:scale-105"
+                >
+                    <i class="ri-moon-line dark:hidden"></i>
+                    <i class="ri-sun-line hidden dark:inline-block text-[var(--yellow)]"></i>
+                </button>
+                <a href="#" class="flex" id="menu-open" aria-label="Mở menu">
+                    <i class="ri-menu-2-line text-2xl"></i>
+                </a>
+            </div>
+            <ul class="hidden md:flex">
+              {links.map(item => ( 
+                <li class="border-l-2 border-[var(--border-color)] p-3 py-4">
+                  <a href={item.path} target="_blank" rel="noopener noreferrer"
+                     class="flex items-center justify-center text-2xl transition-all duration-200 hover:translate-y-[2px]">
+                    <i class={item.icon}></i>
+                  </a>
+                </li>
+              ))}
+              <li class="border-l-2 border-[var(--border-color)] p-3 py-4">
+                <button
+                    type="button"
+                    aria-label="Chuyển chế độ Sáng / Tối"
+                    title="Chuyển chế độ Sáng / Tối"
+                    data-theme-toggle
+                    class="flex items-center justify-center text-2xl cursor-pointer transition-all duration-200 hover:translate-y-[2px]"
+                >
+                    <i class="ri-moon-line dark:hidden"></i>
+                    <i class="ri-sun-line hidden dark:inline-block text-[var(--yellow)]"></i>
+                </button>
+              </li>
+            </ul>
         </nav>
     </div>
   </header>
 
-  <div class="block md:hidden fixed left-0 top-0 h-full w-full bg-white z-20 p-3 transition-all duration-300 -translate-x-[100%]" id="menu-content">
+  <div class="block md:hidden fixed left-0 top-0 h-full w-full bg-[var(--surface)] text-[var(--text)] z-20 p-3 transition-all duration-300 -translate-x-[100%]" id="menu-content">
     <div class="flex p-6">
         <h3 class="flex-1 font-bold uppercase">Menu</h3>
-        <a href="#" id="menu-close">               
+        <a href="#" id="menu-close" aria-label="Đóng menu">               
            <i class="ri-close-line text-3xl"></i>
         </a>
     </div>
     <ul class="flex flex-col justify-center items-center gap-4 md:hidden">
         {links.map(item => ( 
             <li class="py-3">
-                <a href={item.path} target="_blank" class="p-3 whitespace-nowrap text-2xl font-bold">
+                <a href={item.path} target="_blank" rel="noopener noreferrer" class="p-3 whitespace-nowrap text-2xl font-bold">
                     <i class={`${item.icon} text-3xl`}></i> {pathname == item.path ? '//' : ''}
                 </a>
             </li>
@@ -75,7 +99,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const menuOpen = document.querySelector('#menu-open') 
     const menuClose = document.querySelector('#menu-close') 
 
-
     menuOpen?.addEventListener('click', (e) => {
         e.preventDefault()
         menuContent?.classList.remove('-translate-x-[100%]')
@@ -86,10 +109,16 @@ document.addEventListener('DOMContentLoaded', function () {
         menuContent?.classList.add('-translate-x-[100%]')
     })
 
-
     menuContent?.querySelectorAll('li a').forEach(item => {
-        item.addEventListener('click', (e) => {
+        item.addEventListener('click', () => {
             menuContent?.classList.add('-translate-x-[100%]')
+        })
+    })
+
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark')
+            localStorage.setItem('theme', isDark ? 'dark' : 'light')
         })
     })
 })
