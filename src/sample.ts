@@ -1,5 +1,5 @@
 const author = {
-  name: `Be always like`,
+  name: `Always be like`,
   nickname: "!NGUYEN13",
   facebook: "https://www.facebook.com/nguyen13real",
   discord: "https://discord.gg/sz5WAGaDvp",
@@ -8,7 +8,7 @@ const author = {
 };
 
 const buy = {
-  title: `TỰ HỦY/SELF-DESTRUCT`,
+  title: `SELF-DESTRUCT`,
   link: `/self-destruct`,
 };
 

@@ -36,15 +36,15 @@ const { pathname } = Astro.url
             <div class="flex items-center gap-3 md:hidden pr-1">
                 <button
                     type="button"
-                    aria-label="Chuyển chế độ Sáng / Tối"
-                    title="Chuyển chế độ Sáng / Tối"
+                    aria-label="Toggle light/dark mode"
+                    title="Toggle light/dark mode"
                     data-theme-toggle
                     class="flex items-center justify-center text-2xl cursor-pointer transition-transform duration-200 hover:scale-105"
                 >
                     <i class="ri-moon-line dark:hidden"></i>
                     <i class="ri-sun-line hidden dark:inline-block text-[var(--yellow)]"></i>
                 </button>
-                <a href="#" class="flex" id="menu-open" aria-label="Mở menu">
+                <a href="#" class="flex" id="menu-open" aria-label="Open menu">
                     <i class="ri-menu-2-line text-2xl"></i>
                 </a>
             </div>
@@ -60,8 +60,8 @@ const { pathname } = Astro.url
               <li class="border-l-2 border-[var(--border-color)] p-3 py-4">
                 <button
                     type="button"
-                    aria-label="Chuyển chế độ Sáng / Tối"
-                    title="Chuyển chế độ Sáng / Tối"
+                    aria-label="Toggle light/dark mode"
+                    title="Toggle light/dark mode"
                     data-theme-toggle
                     class="flex items-center justify-center text-2xl cursor-pointer transition-all duration-200 hover:translate-y-[2px]"
                 >
@@ -77,7 +77,7 @@ const { pathname } = Astro.url
   <div class="block md:hidden fixed left-0 top-0 h-full w-full bg-[var(--surface)] text-[var(--text)] z-20 p-3 transition-all duration-300 -translate-x-[100%]" id="menu-content">
     <div class="flex p-6">
         <h3 class="flex-1 font-bold uppercase">Menu</h3>
-        <a href="#" id="menu-close" aria-label="Đóng menu">               
+        <a href="#" id="menu-close" aria-label="Close menu">               
            <i class="ri-close-line text-3xl"></i>
         </a>
     </div>
