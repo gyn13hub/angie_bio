@@ -1,34 +1,39 @@
 ---
 const mytools = [
-  'Prompt', 'Copy', 'Paste', 'Pray','Gõ', 'Chép', 'Dán', 'Khấn'
+  'Prompt', 'Ctrl + C', 'Ctrl + V', '🙏', 'Gõ', 'Chép', 'Dán', 'Khấn'
 ]
---- 
-<script>
-import { gsap } from 'gsap';
-
-document.addEventListener('DOMContentLoaded', function () {
-    const clonedContainer = document.querySelector('#cloned') as any
-
-    Array.from(clonedContainer.children).forEach((img: any) => {
-        const clone = img.cloneNode(true); 
-        clonedContainer.appendChild(clone); 
-    })
-
-    const tl = gsap.timeline({ repeat: -1 });
-    tl.to(clonedContainer, {
-        x: -(clonedContainer.scrollWidth / 2),  duration: 30, ease: 'none'
-    })
-});
-</script>
-  
-
+const repeatedTools = [...mytools, ...mytools]
+---
 
 <section class="bg-black dark:bg-[#1C1C18] dark:border-y-2 dark:border-[var(--border-muted)] py-6 relative z-5 transition-colors duration-200">
-    <div class="overflow-hidden">
-        <div class="flex items-center gap-10 md:gap-30" id="cloned">
-            {mytools.map(item => (
-              <div class="text-white dark:text-[var(--text)] flex-1 text-2xl whitespace-nowrap"> {item} </div>
-            ))}
-        </div>
+  <div class="overflow-hidden">
+    <div class="marquee-track flex w-max">
+      <div class="marquee-group flex shrink-0 items-center gap-10 pr-10 md:gap-24 md:pr-24">
+        {repeatedTools.map(item => (
+          <div class="text-white dark:text-[var(--text)] text-2xl whitespace-nowrap">{item}</div>
+        ))}
+      </div>
+      <div class="marquee-group flex shrink-0 items-center gap-10 pr-10 md:gap-24 md:pr-24" aria-hidden="true">
+        {repeatedTools.map(item => (
+          <div class="text-white dark:text-[var(--text)] text-2xl whitespace-nowrap">{item}</div>
+        ))}
+      </div>
     </div>
+  </div>
 </section>
+
+<style>
+  @keyframes marquee-loop {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .marquee-track {
+    animation: marquee-loop 28s linear infinite;
+    will-change: transform;
+  }
+</style>
