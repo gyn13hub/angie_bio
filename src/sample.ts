@@ -1,5 +1,5 @@
 const author = {
-  name: `probably not me`,
+  name: `Be always like`,
   nickname: "!NGUYEN13",
   facebook: "https://www.facebook.com/nguyen13real",
   discord: "https://discord.gg/sz5WAGaDvp",
