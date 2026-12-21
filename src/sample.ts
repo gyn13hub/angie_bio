@@ -1,6 +1,6 @@
 const author = {
   name: `!NGUYEN13`,
-  nickname: "!NGUYEN13",
+  nickname: "probably not me",
   facebook: "https://www.facebook.com/nguyen13real",
   discord: "https://discord.gg/sz5WAGaDvp",
   linkedin: "https://www.linkedin.com/in/hoang-nguyen-5028713b0/",
